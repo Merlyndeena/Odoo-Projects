@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit sale order report template -->
+    <template id="inherit_sale_order_address_block" inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//t[@t-set='address']" position="replace">
+            <!--<t t-if="not env.context.get('landscape', False)">-->
+
+            <t t-set="address">
+                <div style="display: flex; ">
+                    <div style="width: 55%; float: right; text-align: left; margin-right: 30px; margin-bottom: 30px;">
+                        <p>
+                            <strong>Quotation # :</strong>
+                            <span t-esc="doc.name"/>
+                        </p>
+                        <p>
+                            <strong>Revision # :</strong>
+                            <!--                    <span t-esc="doc.revision_no or ''"/>-->
+                        </p>
+                        <p>
+                            <strong>Date :</strong>
+                            <span t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                        </p>
+                        <p>
+                            <strong>In-Charge :</strong>
+                            <span t-esc="doc.user_id.name"/>
+                        </p>
+                        <p>
+                            <strong>Contact # :</strong>
+                            <span t-esc="doc.user_id.partner_id.phone or doc.user_id.partner_id.mobile or ''"/>
+                        </p>
+
+                    </div>
+
+                    <div style="margin-left: -530px; margin-bottom: 10px; width:350px; word-wrap: break-word ">
+                        <p>
+                            <strong>Company :</strong>
+                            <span t-esc="doc.partner_id.name"/>
+                        </p>
+                        <div t-field="doc.partner_id"
+                             t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+
+<!--                        <p t-if="doc.project_id">-->
+<!--                            <strong>Project :</strong>-->
+<!--                            <span t-esc="doc.project_id.name"/>-->
+<!--                        </p>-->
+                        <!--                <p t-if="doc.attention">-->
+                        <!--                    <strong>Attention :</strong>-->
+                        <!--                    <span t-esc="doc.attention"/>-->
+                        <!--                </p>-->
+                        <p>
+                            <strong>TRN :</strong>
+                            <!--                    <span t-field="doc.partner_id.vat"/>-->
+                        </p>
+                        <p>
+                            <strong>Mob :</strong>
+                            <span t-esc="doc.partner_id.mobile or doc.partner_id.phone or ''"/>
+                        </p>
+
+                    </div>
+
+                </div>
+                <!--            </t>-->
+
+                <!--                      </t>-->
+                <!--<t t-if="env.context.get('landscape', False)">-->
+
+                <!--            <t t-set="address">-->
+                <!--                <div style="display: flex; ">-->
+                <!--                        <div style="width: 55%; float: right; text-align: left; margin-right: 30px; margin-bottom: 30px;">-->
+                <!--                            <p>-->
+                <!--                    <strong>Quotation # :</strong>-->
+                <!--                    <span t-esc="doc.name"/>-->
+                <!--                </p>-->
+                <!--                <p>-->
+                <!--                    <strong>Revision # :</strong>-->
+                <!--&lt;!&ndash;                    <span t-esc="doc.revision_no or ''"/>&ndash;&gt;-->
+                <!--                </p>-->
+                <!--                <p>-->
+                <!--                    <strong>Date :</strong>-->
+                <!--                    <span t-field="doc.date_order" t-options='{"widget": "date"}'/>-->
+                <!--                </p>-->
+                <!--                <p>-->
+                <!--                    <strong>In-Charge :</strong>-->
+                <!--                    <span t-esc="doc.user_id.name"/>-->
+                <!--                </p>-->
+                <!--                <p>-->
+                <!--                    <strong>Contact # :</strong>-->
+                <!--                    <span t-esc="doc.user_id.partner_id.phone or doc.user_id.partner_id.mobile or ''"/>-->
+                <!--                </p>-->
+
+                <!--                        </div>-->
+
+                <!--                    <div style="margin-left: -770px; margin-bottom: 10px; width:350px; word-wrap: break-word;">-->
+                <!--                       <p>-->
+                <!--                    <strong>Company :</strong>-->
+                <!--                    <span t-esc="doc.partner_id.name"/>-->
+                <!--                </p>-->
+                <!--                <div t-field="doc.partner_id"-->
+                <!--                     t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>-->
+
+                <!--                <p t-if="doc.project_id">-->
+                <!--                    <strong>Project :</strong>-->
+                <!--                    <span t-esc="doc.project_id.name"/>-->
+                <!--                </p>-->
+                <!--&lt;!&ndash;                <p t-if="doc.attention">&ndash;&gt;-->
+                <!--&lt;!&ndash;                    <strong>Attention :</strong>&ndash;&gt;-->
+                <!--&lt;!&ndash;                    <span t-esc="doc.attention"/>&ndash;&gt;-->
+                <!--&lt;!&ndash;                </p>&ndash;&gt;-->
+                <!--                <p>-->
+                <!--                    <strong>TRN :</strong>-->
+                <!--&lt;!&ndash;                    <span t-field="doc.partner_id.vat"/>&ndash;&gt;-->
+                <!--                </p>-->
+                <!--                <p>-->
+                <!--                    <strong>Mob :</strong>-->
+                <!--                    <span t-esc="doc.partner_id.mobile or doc.partner_id.phone or ''"/>-->
+                <!--                </p>-->
+
+                <!--                    </div>-->
+
+                <!--                </div>-->
+                <!--            </t>-->
+            </t>
+            <div style="border-bottom: 1px solid #800000; margin-top: 5px; margin-bottom: 10px;"></div>
+
+
+        </xpath>
+
+        <xpath expr="//table[@class='o_has_total_table table o_main_table table-borderless']" position="before">
+            <div style="margin-bottom: 10px; margin-top: 10px;">
+                <p>
+                    <strong>Dear Sir / Madam</strong>
+                    <br/>
+                    <strong style="padding-left: 45px;">We are glad to be part of your project. Please find below our
+                        best price offer.
+                    </strong>
+                </p>
+            </div>
+        </xpath>
+
+
+        <!--  Remove the layout title (Quotation # / Order # / Proforma # etc.) -->
+        <xpath expr="//t[@t-set='layout_document_title']" position="replace">
+            <!-- Empty replacement (removes Quotation # / Order # header text) -->
+        </xpath>
+
+
+<!-- commented by merlyn -->
+<!--        &lt;!&ndash;  Remove the information row (Salesperson, Order Date, Expiration, etc.) &ndash;&gt;-->
+<!--        <xpath expr="//div[@id='informations']" position="replace">-->
+<!--            &lt;!&ndash; Empty replacement &ndash;&gt;-->
+<!--        </xpath>-->
+
+
+        <xpath expr="//p[span[@t-field='doc.payment_term_id.note']]" position="replace">
+            <div style="line-height:0.5;">
+                <p t-if="not is_html_empty(doc.payment_term_id.note)">
+                    <span t-field="doc.payment_term_id.note">The payment should also be transmitted with love</span>
+                </p>
+                <p>
+                    Delivery Remarks
+                    <span>:</span>
+                    <span t-field="doc.delivery_remarks"/>
+                </p>
+                <p>
+                    Validity
+                    <span>:</span>
+                    <span t-field="doc.validity_date"/>
+                </p>
+                <p>
+                    Standard Policy
+                    <span>:</span>
+                    <span t-field="doc.standard_policy"/>
+                </p>
+            </div>
+
+            <div style="margin-top:50px;">
+                <p>
+                    Any changes in quantity, specification, or dimension will be subject for variation.
+                    <br/>
+
+
+                    We hope you find the above offer acceptable. Please feel free to contact us if you have any queries.
+                </p>
+                <p>
+                    <p style="padding-top: 30px;">Best Regards,</p>
+                    <br/>
+                    Boite De L'Artisan
+                </p>
+            </div>
+        </xpath>
+
+
+        <!--  Image header -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_image" class="text-start" style="width: 90px;">Image</th>
+        </xpath>
+
+        <!-- Item hedaer-->
+        <xpath expr="//th[@name='th_description']" position="replace">
+            <th name="th_description" class="text-start">Item</th>
+        </xpath>
+
+        <!-- Description hedaer-->
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th name="th_description_custom" class="text-start">Description</th>
+        </xpath>
+
+        <!-- Image column -->
+        <xpath expr="//tbody[@class='sale_tbody']//td[@name='td_name']" position="before">
+            <td name="td_image"
+                class="text-center"
+                style="vertical-align: middle; width: 90px; white-space: nowrap;">
+                <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                    <img t-if="line.image"
+                         t-att-src="image_data_uri(line.image)"
+                         style="max-height: 80px; max-width: 80px; width: auto; height: auto; object-fit: contain;"/>
+                </div>
+            </td>
+        </xpath>
+
+
+        <!-- Description column -->
+        <xpath expr="//tbody[@class='sale_tbody']//td[@name='td_name']" position="after">
+            <td name="td_description"
+                class="text-start"
+                style="vertical-align: middle; width: 40%;">
+                <span t-esc="line.description or ''"/>
+            </td>
+        </xpath>
+
+    </template>
+</odoo>
+
+
+
+

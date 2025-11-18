@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="server_action_send_po_wizard" model="ir.actions.server">
+        <field name="name">Send PO </field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Send Purchase Order',
+    'res_model': 'send.po.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+
+}
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_send_po_wizard_form" model="ir.ui.view">
+        <field name="name">send.po.wizard.form</field>
+        <field name="model">send.po.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Purchase Order">
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="po_date"/>
+                        <field name="split_by_division"/>
+                    </group>
+                    <footer>
+                        <button string="Confirm" type="object" name="action_confirm" class="btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

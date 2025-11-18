@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="empire_custom_external_layout_boxed" inherit_id="web.external_layout_boxed">
+
+        <!-- ✅ HEADER: Only Header Image -->
+        <xpath expr="//div[contains(@t-attf-class, 'header o_company_#{company.id}_layout')]" position="replace">
+            <t t-if="company.report_header_image">
+                <div class="header" style="text-align: center; margin-bottom: 10px;">
+                    <img t-att-src="image_data_uri(company.report_header_image)"
+                         alt="Header Image"
+                         style="width: 60%; height: auto;"/>
+                </div>
+            </t>
+        </xpath>
+
+        <!-- ✅ FOOTER: Only Footer Image + Page Numbers -->
+        <xpath expr="//div[contains(@t-attf-class, 'footer o_company_#{company.id}_layout')]" position="replace">
+            <t t-if="company.report_footer_image">
+                <div class="footer" style="text-align: center; margin-top: 10px; position: relative;">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto;"/>
+                    <div style="position: absolute; bottom: 5px; right: 20px; font-size: 12px; color: #555;">
+                        Page <span class="page"/> / <span class="topage"/>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <!-- Even if no footer image, still show page number -->
+                <div class="footer" style="text-align: right; margin-top: 10px; font-size: 12px; color: #555;">
+                    Page <span class="page"/> / <span class="topage"/>
+                </div>
+            </t>
+        </xpath>
+
+    </template>
+</odoo>

@@ -1,0 +1,5 @@
+<odoo>
+     <record id="group_sale_approval" model="res.groups">
+        <field name="name">Sale Approval</field>
+     </record>
+</odoo>

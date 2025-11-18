@@ -1,0 +1,47 @@
+<odoo>
+    <template id="report_saleorder_document_inherit_custom" inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//table[contains(@class, 'o_main_table')]" position="before">
+            <div style="margin-bottom: 15px;">
+                <strong style="font-weight:bold;">Subject:</strong>
+                <span t-field="doc.quotation_subject"/>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <span style="font-weight:bold;">Dear Sir,</span>
+                <br/>
+
+                <span t-field="doc.quotation_introduction"></span>
+            </div>
+        </xpath>
+
+        <xpath expr="//span[@t-field='doc.note']" position="replace"/>
+
+        <xpath expr="//div[@name='signature']" position="before">
+            <t t-if="doc.note">
+                <div class="mt32">
+                    <h4><b>Terms and Conditions</b></h4>
+                    <span t-field="doc.note"
+                          t-attf-style="#{'text-align:justify;text-justify:inter-word;'}"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='signature']" position="replace">
+            <div style="margin-top: 40px;">
+                <p><strong>For,</strong><br/>Tech Star Aluminium &amp; Steel W.L.L</p>
+
+                <div style="margin: 15px 0;">
+                    <img t-att-src="'/agm_sales_quotation_custom_fields/static/img/src/signature.png'"
+                         style="max-height: 100cm; max-width: 80cm;"/>
+                </div>
+
+                <div t-if="doc.user_id">
+                    <span t-field="doc.user_id.name"/>
+                    <br/>
+                    <span>Mob: </span><span t-field="doc.user_id.phone"/>
+                </div>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>

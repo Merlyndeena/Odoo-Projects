@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+        <record id="view_sale_order_form_custom" model="ir.ui.view">
+            <field name="name">sale.order.form.custom</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="team_id" required="1"/>
+                    <field name="partner_mobile"/>
+                    <field name="partner_country"/>
+                    <field name="partner_delivery_mode" widget="radio"/>
+                    <field name="partner_emirate"/>
+                    <field name="partner_city"/>
+                    <field name="partner_street"/>
+                </xpath>
+
+                <xpath expr="//page[@name='other_information']//field[@name='team_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

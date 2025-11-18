@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_picking_form_inherit_division" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.division</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Add below 'partner_id' or any field you like -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="division_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_tree_inherit_division" model="ir.ui.view">
+        <field name="name">stock.picking.tree.inherit.division</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <!-- Add after scheduled_date or origin -->
+            <xpath expr="//field[@name='scheduled_date']" position="after">
+                <field name="division_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+
+<!--division sub menu in sales configuration -->
+<odoo>
+    <record id="action_sales_division" model="ir.actions.act_window">
+        <field name="name">Divisions</field>
+        <field name="res_model">gaat.sales.division</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_sales_division_section"
+              name="Division Management"
+              parent="sale.menu_sale_config"
+              sequence="50"/>
+
+    <menuitem id="menu_sales_division"
+              name="Divisions"
+              parent="menu_sales_division_section"
+              action="action_sales_division"
+              sequence="10"/>
+
+    <record id="view_sales_division_list" model="ir.ui.view">
+        <field name="name">gaat.sales.division.list</field>
+        <field name="model">gaat.sales.division</field>
+        <field name="arch" type="xml">
+            <list string="Divisions">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+</odoo>
